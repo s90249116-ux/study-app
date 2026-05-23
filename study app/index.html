@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title></title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Study Notes App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>📘 Study Notes Generator</h1>
+
+<div class="buttons">
+    <button onclick="downloadPDF('biology')">Biology PDF</button>
+    <button onclick="downloadPDF('chemistry')">Chemistry PDF</button>
+    <button onclick="downloadPDF('physics')">Physics PDF</button>
+    <button onclick="downloadPDF('math')">Math PDF</button>
+    
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+
+
+
+</body>
+</html>
+<body>
+
+    <head><style>
+
+.done{
+    text-decoration: line-through;
+    color: lightgreen;
+}
+
+</style>
+<script>
+
+function tick(el){
+    if(el.checked){
+        el.parentElement.classList.add("done");
+    }else{
+        el.parentElement.classList.remove("done");
+    }
+}
+
+</script>
+        <body>
+            <div class="Course">
+    <input type="checkbox" onchange="tick(this)">
+    Course
+</div>
+        </body>
+    </head>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            Surbhi Academy
+        </div>
+
+        <div class="header-buttons">
+
+            <button onclick="toggleMode()">
+                Dark Mode
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+        <!-- SEARCH -->
+
+        <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search Subject, Notes, Topics..."
+        onkeyup="searchSubjects()"
+        >
+
+        <!-- WELCOME -->
+
+        <div class="welcome">
+
+            <h1>
+                Welcome Back Student 🚀
+            </h1>
+
+            <p>
+                Daily Progress • Study Streak • AI Learning
+            </p>
+
+            <div class="progress-grid">
+
+                <!-- DAILY PROGRESS -->
+
+                <div class="progress-card">
+
+                    <h2>
+                        Daily Progress
+                    </h2>
+
+                    <div class="progress-bar">
+
+                        <div class="progress"></div>
+
+                    </div>
+
+                    <p>
+                        75% Completed
+                    </p>
+
+                </div>
+
+                <!-- STREAK -->
+
+                <div class="progress-card">
+
+                    <h2>
+                        Study Streak 🔥
+                    </h2>
+
+                    <h1>
+                        15 Days
+                    </h1>
+
+                </div>
+
+                <!-- TIMER -->
+
+                <div class="progress-card">
+
+                    <h2>
+                        Study Timer
+                    </h2>
+
+                    <div
+                    class="timer"
+                    id="studyTimer"
+                    >
+                        30:00
+                    </div>
+
+                    <button onclick="startTimer()">
+                        Start
+                    </button>
+
+                    <button onclick="resetTimer()">
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SUBJECTS -->
+
+        <h1 class="section-title">
+            Subjects
+        </h1>
+
+        <div
+        class="subject-grid"
+        id="subjects"
+        >
+
+            <!-- MATHS -->
+
+            <div class="subject-card">
+
+                <h2>
+                    Mathematics
+                </h2>
+
+                <p>
+                    Algebra, Geometry, Trigonometry
+                </p>
+
+               
+
+
+            </div>
+
+            <!-- SCIENCE -->
+
+            <div class="subject-card">
+
+                <h2>
+                    Science
+                </h2>
+
+                <p>
+                    Physics, Chemistry, Biology
+                </p>
+
+                
+
+                
+            </div>
+
+            <!-- ENGLISH -->
+
+            <div class="subject-card">
+
+                <h2>
+                    English
+                </h2>
+
+                <p>
+                    Grammar & Literature
+                </p>
+
+                
+
+                
+
+            </div>
+
+            <!-- CODING -->
+
+            <div class="subject-card">
+
+                <h2>
+                    Coding
+                </h2>
+
+                <p>
+                    HTML CSS JavaScript
+                </p>
+
+                
+
+            </div>
+
+            <!-- CHEMISTRY -->
+
+            <div class="subject-card">
+
+                <h2>
+                    Chemistry
+                </h2>
+
+                <p>
+                    Organic & Inorganic Chemistry
+                </p>
+
+                
+
+            </div>
+
+            <!-- BIOLOGY -->
+
+            <div class="subject-card">
+
+                <h2>
+                    Biology
+                </h2>
+
+                <p>
+                    Cells, DNA, Human Body
+                </p>
+
+                
+
+            </div>
+
+            <!-- PHYSICS -->
+
+            <div class="subject-card">
+
+                <h2>
+                    Physics
+                </h2>
+
+                <p>
+                    Force, Motion, Energy
+                </p>
+
+                
+                
+
+            </div>
+
+        </div>
+
+        <!-- VIDEO PLAYER -->
+
+        <div class="video-box">
+
+            <h1 class="section-title">
+                See This After Class and Feel Relex
+            </h1>
+
+            <video
+            controls
+            autoplay
+            muted
+            id="videoPlayer"
+            >
+
+                <source
+                src="https://www.w3schools.com/html/mov_bbb.mp4"
+                type="video/mp4"
+                >
+
+            </video>
+
+        </div>
+
+        
+
+        <!-- QUIZ -->
+
+        <div class="quiz-box">
+
+            <h1 class="section-title">
+                Quiz Section
+            
+            </h1>
+
+            <h2 id="quizTimer">
+                Quiz Timer : 60s
+            </h2>
+
+            <br>
+
+            
+
+            <!-- ================= QUIZ QUESTIONS ================= -->
+
+
+
+<h3>
+1. HTML stands for?
+</h3>
+
+<div class="quiz-option" onclick="correctAnswer()">
+Hyper Text Markup Language
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+High Machine Language
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+Home Tool Markup Language
+</div>
+
+
+
+<h3>
+2. CSS is used for?
+</h3>
+
+<div class="quiz-option" onclick="correctAnswer()">
+Styling Web Pages
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+Database
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+Hosting
+</div>
+
+
+
+<h3>
+3. JavaScript is used for?
+</h3>
+
+<div class="quiz-option" onclick="correctAnswer()">
+Website Interactivity
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+Painting
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+Video Editing
+</div>
+
+
+
+<h3>
+4. Which tag is used for images in HTML?
+</h3>
+
+<div class="quiz-option" onclick="correctAnswer()">
+img
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+image
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+pic
+</div>
+
+
+
+<h3>
+5. Which language is used for web structure?
+</h3>
+
+<div class="quiz-option" onclick="correctAnswer()">
+HTML
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+CSS
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+Python
+</div>
+
+
+
+<h3>
+6. Which property changes text color in CSS?
+</h3>
+
+<div class="quiz-option" onclick="correctAnswer()">
+color
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+background
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+font-size
+</div>
+
+
+
+<h3>
+7. Which symbol is used for comments in CSS?
+</h3>
+
+<div class="quiz-option" onclick="correctAnswer()">
+/* */
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+// 
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+#
+</div>
+
+
+
+<h3>
+8. Which company developed JavaScript?
+</h3>
+
+<div class="quiz-option" onclick="correctAnswer()">
+Netscape
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+Google
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+Microsoft
+</div>
+
+
+
+<h3>
+9. Which tag is used for paragraph in HTML?
+</h3>
+
+<div class="quiz-option" onclick="correctAnswer()">
+p
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+para
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+text
+</div>
+
+
+
+<h3>
+10. Which HTML tag creates a button?
+</h3>
+
+<div class="quiz-option" onclick="correctAnswer()">
+button
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+btn
+</div>
+
+<div class="quiz-option" onclick="wrongAnswer()">
+click
+</div>
+
+
+
+<style>
+
+.quiz-box{
+background:#111;
+padding:20px;
+border-radius:15px;
+margin:20px 0;
+}
+
+.quiz-option{
+display:block;
+width:100%;
+background:#1e293b;
+color:white;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+}
+
+.quiz-option:hover{
+background:#334155;
+}
+
+.answer{
+color:#38bdf8;
+font-weight:bold;
+}
+
+.result{
+font-size:18px;
+font-weight:bold;
+margin-top:10px;
+}
+
+</style>
+
+
+
+<script>
+
+function check(button,correctAnswer){
+
+let result = button.parentElement.querySelector(".result");
+
+if(button.innerText == correctAnswer){
+
+result.innerHTML = "✅ Correct";
+result.style.color = "lightgreen";
+
+}
+
+else{
+
+result.innerHTML = "❌ Wrong";
+result.style.color = "red";
+
+}
+
+}
+
+</script>
+
+<head></head>
+            <br>
+
+            <h2 id="score">
+                Score : 0
+            </h2>
+
+            <br>
+
+            <!-- LEADERBOARD -->
+
+            <h2>
+                Leaderboard 🏆
+            </h2>
+
+            <p>1. Aryan - 98</p>
+            <p>2. Riya - 96</p>
+            <p>3. Rahul - 94</p>
+            <p>4. Priya - 92</p>
+            <p>5. Aman - 90</p>
+            <p>6. Neha - 88</p>
+
+        </div>
+
+        <!-- WEEKLY PROGRESS -->
+
+        <div class="chart-box">
+
+            <h1 class="section-title">
+                Weekly Progress
+            </h1>
+
+            Monday
+            <div class="bar" style="width:70%"></div>
+
+            Tuesday
+            <div class="bar" style="width:85%"></div>
+
+            Wednesday
+            <div class="bar" style="width:90%"></div>
+
+            Thursday
+            <div class="bar" style="width:95%"></div>
+
+            Friday
+            <div class="bar" style="width:80%"></div>
+
+        </div>
+
+        <!-- AI ASSISTANT -->
+
+        <div class="ai-box">
+
+            <h1 class="section-title">
+                AI Study Assistant 🤖
+            </h1>
+
+            <textarea
+            id="aiInput"
+            placeholder="Ask doubts, explanation, summaries..."
+            ></textarea>
+
+            <button onclick="askAI()">
+                Ask AI About Course
+            </button>
+
+            <div
+            class="ai-response"
+            id="aiResponse"
+            >
+                AI response will appear here...
+            </div>
+
+        </div>
+
+    </div>
+
+    
+<body>
+    
+<select>
+    <option>⭐ 1 Star</option>
+    <option>⭐ 2 Star</option>
+    <option>⭐ 3 Star</option>
+    <option>⭐ 4 Star</option>
+    <option>⭐ 5 Star</option>
+</select>
+
+<br><br>
+
+<button onclick="alert('Feedback Submitted')">
+Submit Feedback
+
+</button>
+
+<div class="feedback-box">
+
+<h2>Feedback</h2>
+
+<input type="text" id="feedback" placeholder="Enter Comment">
+
+<br><br>
+
+<button onclick="sendFeedback()">
+Submit
+</button>
+
+</div>
+
+<style>
+
+.feedback-box{
+    background:#111;
+    padding:20px;
+    border-radius:15px;
+    width:300px;
+    margin-top:30px;
+    text-align:center;
+}
+
+.feedback-box h2{
+    color:#38bdf8;
+}
+
+.feedback-box input{
+    width:90%;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+}
+
+.feedback-box button{
+    background:#38bdf8;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.feedback-box button:hover{
+    background:#0ea5e9;
+}
+
+</style>
+
+<script>
+
+function sendFeedback(){
+
+    let text = document.getElementById("feedback").value;
+
+    if(text == ""){
+        alert("You cant sent any feedback only empty box try again");
+    }
+    else{
+        alert("Welcome For Feedback");
+    }
+
+}
+
+</script>
+</body>
+
+<head>
+    <script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getStorage,
+ ref,
+ uploadBytes,
+ getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_KEY",
+  authDomain: "YOUR_DOMAIN",
+  projectId: "YOUR_ID",
+  storageBucket: "YOUR_BUCKET",
+};
+
+const app = initializeApp(firebaseConfig);
+
+const storage = getStorage(app);
+
+window.uploadVideo = async function () {
+
+   let file =
+   document.getElementById("videoUpload").files[0];
+
+   let storageRef = ref(storage, file.name);
+
+   await uploadBytes(storageRef, file);
+
+   let url = await getDownloadURL(storageRef);
+
+   localStorage.setItem("video", url);
+
+   showVideo(url);
+}
+
+window.onload = () => {
+
+   let savedVideo = localStorage.getItem("video");
+
+   if(savedVideo){
+      showVideo(savedVideo);
+   }
+}
+
+function showVideo(url){
+
+   document.getElementById("videos").innerHTML = `
+   
+   <video controls width="300">
+      <source src="${url}">
+   </video>
+
+   `;
+}
+
+</script>
+    <body>
+        <input type="file" id="videoUpload">
+
+<button onclick="uploadVideo()">
+Upload
+</button>
+
+<div id="videos"></div>
+    </body>
+</head>
+
+    <!-- FOOTER -->
+
+    <footer>
+         surbhi academy © 2026
+    </footer>
+
+    
+
+    <!-- JS FILE -->
+
+    <script src="app.js"></script>
+
+</body>
+</html>
